@@ -1,0 +1,57 @@
+# Shine Jobs Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the Shine Jobs Scraper Apify Actor, returning Shine.com job rows and deterministic search summaries.
+
+## What it is
+
+Shine Jobs Scraper A2A is a self-hostable A2A v1.0 agent for scraping public Shine.com job listings with job id, title, company, location, direct listing URL, posted age, experience range, salary text, skills and the originating search URL. It wraps the public Apify Actor at https://apify.com/benthepythondev/shine-jobs-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `shine.search_jobs`: run the Shine Jobs Scraper with `searchUrls` (up to 20 `https://` Shine search URLs on shine.com or www.shine.com), `keyword` (job title or keyword, up to 200 characters), `location` (optional city or region, up to 120 characters), `useResidentialProxy` (boolean, default false), `proxyCountry` (two-letter code, default IN) and `maxResults` (1 to 2000, default 50). Returns rows with job_id, title, company, location, url, posted, experience, salary, skills and search.
+- `shine.job_summary`: run a search and compute job_count, unique_job_count, company_count, by_company, location_count, by_location, experience_count, by_experience, posted_count, by_posted, skill_count, top_skills, total_skill_mentions, average_skills_per_job, coverage counts for company, location, experience, salary, posted, skills and url, plus a note, from the returned rows only. Counts are posts returned at run time, not total Shine.com openings.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-shine-jobs-scraper-a2a.git
+cd apify-shine-jobs-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Default request: no keyword, no location and no searchUrls uses the Actor default Shine search URL for python jobs; maxResults 50; useResidentialProxy false; proxyCountry IN.
+- When `location` is supplied without `keyword` or `searchUrls`, keyword defaults to `python` so the location filter applies.
+- The Actor tries the direct HTTP path first unless `useResidentialProxy` is true, and falls back to Apify Residential proxy with `proxyCountry` when a direct fetch returns no usable HTML.
+- When Shine has no matching cards the Actor run ends SUCCEEDED with an empty dataset; the A2A task completes with count 0, items [] and the run status message in note. A failed, aborted or timed-out run produces a failed task with the run message.
+- Row `skills` is always an array and may be empty; missing title, company, location, url, posted, experience or salary values are null.
+- The server collects at most 10,000 rows from the run dataset.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every request runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Live prices, plan discounts, limits and terms: https://apify.com/benthepythondev/shine-jobs-scraper
+- Source: https://github.com/benthepythondev00/apify-shine-jobs-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"keyword":"data analyst","location":"Pune","maxResults":25}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or by Shine.com. Verify hiring, salary and company details against the linked Shine listing and the product page at https://apify.com/benthepythondev/shine-jobs-scraper.

@@ -1,0 +1,251 @@
+[
+  {
+    "name": "Shine Jobs Scraper - India Hiring Data",
+    "description": "Scrape Shine.com jobs: title, company, location, experience, salary, skills, posted date and direct job URL.",
+    "url": "https://apify-shine-jobs-scraper-a2a.example.com/a2a",
+    "version": "1.0.2",
+    "capabilities": [
+      {
+        "name": "search_jobs",
+        "description": "Query Shine.com job listings and return job rows with job_id, title, company, location, url, posted date, experience, salary text, skills and the search URL.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "searchUrls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "maxItems": 20,
+              "description": "Shine.com search-result URLs to scrape, for example https://www.shine.com/job-search/python-jobs. Filter on Shine first, then copy the URL. Only https URLs on shine.com or www.shine.com are accepted."
+            },
+            "keyword": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Job title or keyword to search, for example python developer, data analyst or sales manager. 1 to 200 characters. Omitted with no searchUrls and no location uses the Actor default Shine search URL for python jobs."
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 120,
+              "description": "Optional city or region combined with keyword, for example Pune, Bengaluru, Mumbai or Delhi NCR. When supplied without keyword or searchUrls, keyword defaults to python so the location filter applies."
+            },
+            "useResidentialProxy": {
+              "type": "boolean",
+              "default": false,
+              "description": "Enable the Apify Residential proxy from the first request instead of trying the direct path first. The Actor also falls back to Apify Residential proxy (country proxyCountry, default IN) when a direct page fetch returns no usable HTML."
+            },
+            "proxyCountry": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "default": "IN",
+              "description": "Two-letter residential proxy country code used when the Actor calls Apify Residential proxy (startup flag or automatic fallback). Default IN for Shine.com."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000,
+              "default": 50,
+              "description": "Maximum jobs returned per search URL or keyword search, 1 to 2000. The Actor caps pagination at 20 pages per search and stops at maxResults."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "One Shine.com job row with fields job_id, title, company, location, url, posted, experience, salary, skills and search. job_id is the numeric Shine job id extracted from the listing URL or null; skills is an array of lower-case skill tag strings (possibly empty); search is the Shine search URL that produced the row."
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "job_summary",
+        "description": "Aggregate returned Shine.com job rows into company, location, experience and posted-age counts, skill frequencies, salary coverage and average skills per job.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "searchUrls": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "maxItems": 20,
+              "description": "Shine.com search-result URLs to scrape, for example https://www.shine.com/job-search/python-jobs. Filter on Shine first, then copy the URL. Only https URLs on shine.com or www.shine.com are accepted."
+            },
+            "keyword": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "Job title or keyword to search, for example python developer, data analyst or sales manager. 1 to 200 characters. Omitted with no searchUrls and no location uses the Actor default Shine search URL for python jobs."
+            },
+            "location": {
+              "type": "string",
+              "maxLength": 120,
+              "description": "Optional city or region combined with keyword, for example Pune, Bengaluru, Mumbai or Delhi NCR. When supplied without keyword or searchUrls, keyword defaults to python so the location filter applies."
+            },
+            "useResidentialProxy": {
+              "type": "boolean",
+              "default": false,
+              "description": "Enable the Apify Residential proxy from the first request instead of trying the direct path first. The Actor also falls back to Apify Residential proxy (country proxyCountry, default IN) when a direct page fetch returns no usable HTML."
+            },
+            "proxyCountry": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$",
+              "default": "IN",
+              "description": "Two-letter residential proxy country code used when the Actor calls Apify Residential proxy (startup flag or automatic fallback). Default IN for Shine.com."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2000,
+              "default": 50,
+              "description": "Maximum jobs returned per search URL or keyword search, 1 to 2000. The Actor caps pagination at 20 pages per search and stops at maxResults."
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "skill": {
+              "type": "string"
+            },
+            "input": {
+              "type": "object"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "job_count": {
+                  "type": "integer"
+                },
+                "unique_job_count": {
+                  "type": "integer"
+                },
+                "company_count": {
+                  "type": "integer"
+                },
+                "by_company": {
+                  "type": "object"
+                },
+                "location_count": {
+                  "type": "integer"
+                },
+                "by_location": {
+                  "type": "object"
+                },
+                "experience_count": {
+                  "type": "integer"
+                },
+                "by_experience": {
+                  "type": "object"
+                },
+                "posted_count": {
+                  "type": "integer"
+                },
+                "by_posted": {
+                  "type": "object"
+                },
+                "skill_count": {
+                  "type": "integer"
+                },
+                "top_skills": {
+                  "type": "object"
+                },
+                "total_skill_mentions": {
+                  "type": "integer"
+                },
+                "average_skills_per_job": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "with_company_count": {
+                  "type": "integer"
+                },
+                "with_location_count": {
+                  "type": "integer"
+                },
+                "with_experience_count": {
+                  "type": "integer"
+                },
+                "with_salary_count": {
+                  "type": "integer"
+                },
+                "with_posted_count": {
+                  "type": "integer"
+                },
+                "with_skills_count": {
+                  "type": "integer"
+                },
+                "with_url_count": {
+                  "type": "integer"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            },
+            "runId": {
+              "type": "string"
+            },
+            "datasetId": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "authentication": {
+      "type": "none"
+    },
+    "logo_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-9aJQtAvpa2ZNojcVX-18YfaR7Dck-shine-jobs-scraper.png",
+    "agent_card_url": "https://apify-shine-jobs-scraper-a2a.example.com/.well-known/agent-card.json",
+    "documentation_url": "https://apify.com/benthepythondev/shine-jobs-scraper"
+  }
+]

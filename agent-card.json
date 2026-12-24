@@ -1,0 +1,96 @@
+{
+  "name": "Shine Jobs Scraper - India Hiring Data",
+  "description": "Scrape Shine.com jobs: title, company, location, experience, salary, skills, posted date and direct job URL.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-shine-jobs-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.2",
+  "documentationUrl": "https://apify.com/benthepythondev/shine-jobs-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "shine.search_jobs",
+      "name": "Search Shine.com job listings for Indian hiring data with company, location, salary and skills",
+      "description": "Scrape public Shine.com search pages through the Apify Actor and return one structured row per job listing. Maps directly to the Apify Actor input schema: searchUrls (https Shine.com search-result URLs), keyword (job title or keyword, up to 200 characters, default python when location is set alone), location (optional city or region), useResidentialProxy (boolean, default false; the Actor also falls back to Apify Residential proxy on a blocked direct fetch), proxyCountry (two-letter code, default IN) and maxResults (1 to 2000, default 50). Rows carry job_id, title, company, location, url, posted, experience, salary, skills and search. An empty dataset completes with count 0; a failed run returns a failed task with the run message.",
+      "tags": [
+        "shine",
+        "shine-com",
+        "jobs",
+        "india-jobs",
+        "hiring-data",
+        "job-board",
+        "recruiting",
+        "lead-generation",
+        "job-search",
+        "india",
+        "apify",
+        "web-scraping"
+      ],
+      "examples": [
+        "Search Shine for data analyst jobs in Pune, maxResults 25",
+        "Find 10 python developer jobs in Bangalore",
+        "{\"keyword\": \"python developer\", \"location\": \"Pune\", \"maxResults\": 25}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "shine.job_summary",
+      "name": "Summarize Shine.com job search results by company, location, experience, skills and salary coverage",
+      "description": "Run the same Shine.com job search and return deterministic aggregates computed only from the returned rows: job_count, unique_job_count, company/location/experience/posted counts (top 15 each), skill_count, top_skills (top 15), total_skill_mentions, average_skills_per_job, coverage counts for company, location, experience, salary text, posted date, skills and url, plus a note. No figure is estimated or invented; counts are posts returned at run time, not total Shine.com openings.",
+      "tags": [
+        "shine",
+        "shine-com",
+        "jobs",
+        "india-jobs",
+        "job-statistics",
+        "hiring-data",
+        "company-analysis",
+        "skill-demand",
+        "location-analysis",
+        "salary-data",
+        "apify"
+      ],
+      "examples": [
+        "Summarize Shine jobs for data analyst in Pune",
+        "Job stats for python developer in Bengaluru, maxResults 50",
+        "{\"skill\": \"shine.job_summary\", \"keyword\": \"python developer\", \"location\": \"Pune\", \"maxResults\": 25}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-9aJQtAvpa2ZNojcVX-18YfaR7Dck-shine-jobs-scraper.png"
+}

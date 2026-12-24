@@ -1,0 +1,51 @@
+{
+  "actor": "benthepythondev/shine-jobs-scraper",
+  "actor_id": "9aJQtAvpa2ZNojcVX",
+  "name": "shine-jobs-scraper",
+  "title": "Shine Jobs Scraper - India Hiring Data",
+  "username": "benthepythondev",
+  "description": "Scrape Shine.com jobs: title, company, location, experience, salary, skills, posted date and direct job URL.",
+  "categories": [
+    "JOBS",
+    "BUSINESS",
+    "LEAD_GENERATION"
+  ],
+  "picture_url": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-9aJQtAvpa2ZNojcVX-18YfaR7Dck-shine-jobs-scraper.png",
+  "store_url": "https://apify.com/benthepythondev/shine-jobs-scraper",
+  "version": "1.0.2",
+  "pricing": {
+    "model": "PAY_PER_EVENT",
+    "events": [
+      {
+        "key": "apify-actor-start",
+        "title": "Actor Start",
+        "description": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+        "price_usd_free": 5e-05,
+        "primary": false,
+        "one_time": true
+      },
+      {
+        "key": "apify-default-dataset-item",
+        "title": "result",
+        "description": "Single Shine.com listing pushed to the default dataset.",
+        "price_usd_free": 0.003,
+        "primary": true,
+        "one_time": false
+      }
+    ]
+  },
+  "example_input": {
+    "searchUrls": [
+      "https://www.shine.com/job-search/python-jobs"
+    ],
+    "useResidentialProxy": false,
+    "proxyCountry": "IN",
+    "maxResults": 5
+  },
+  "stats": {
+    "total_runs": 169,
+    "total_users": 11,
+    "users_30d": 0
+  },
+  "generated_at": "2026-12-24T01:44:20Z"
+}
